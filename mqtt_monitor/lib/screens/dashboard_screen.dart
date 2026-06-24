@@ -126,17 +126,10 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
 
-                // Charts
+                // Combined Chart
                 SensorChart(
-                  data: viewModel.tempHistory,
-                  label: 'Temperature',
-                  color: Colors.orange,
-                ),
-                const SizedBox(height: 24),
-                SensorChart(
-                  data: viewModel.humidityHistory,
-                  label: 'Humidity',
-                  color: Colors.blue,
+                  tempData: viewModel.tempHistory,
+                  humidityData: viewModel.humidityHistory,
                 ),
                 const SizedBox(height: 32),
               ],

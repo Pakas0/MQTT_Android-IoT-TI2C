@@ -2,16 +2,16 @@
 #include <PubSubClient.h>
 
 // Konfigurasi WiFi
-const char* ssid = "ok bwangg";
-const char* password = "Pakassss";
+const char* ssid = "Jiro";
+const char* password = "bagas#160406";
 
 // Konfigurasi MQTT Broker
-const char* mqtt_server = "10.38.163.135";
+const char* mqtt_server = "192.168.1.32";
 const char* mqtt_user = "mqtt";
 const char* mqtt_password = "12345678";
 
 // Pin LED (Pin 2 adalah LED bawaan pada sebagian besar board ESP32)
-const int ledPin = 2;
+const int ledPin = 22;
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -52,11 +52,11 @@ void callback(char* topic, byte* message, unsigned int length) {
   // Memeriksa jika topik adalah aktuator LED
   if (String(topic) == "polines/data/aktuator/led") {
     if(messageTemp == "1"){
-      digitalWrite(ledPin, HIGH);
+      digitalWrite(ledPin, LOW);
       Serial.println("LED turned ON");
     }
     else if(messageTemp == "0"){
-      digitalWrite(ledPin, LOW);
+      digitalWrite(ledPin, HIGH);
       Serial.println("LED turned OFF");
     }
   }
